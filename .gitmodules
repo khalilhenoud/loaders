@@ -1,3 +1,6 @@
 [submodule "loaders_test/external/library"]
 	path = loaders_test/external/library
 	url = https://github.com/khalilhenoud/library.git
+[submodule "loaders_test/external/texture"]
+	path = loaders_test/external/texture
+	url = https://github.com/khalilhenoud/texture.git
