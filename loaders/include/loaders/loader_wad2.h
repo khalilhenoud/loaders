@@ -58,6 +58,17 @@ struct wad2_miptext_t {
   uint8_t *pixels[4];      // 4 lods max, keep dividing by 2 on each axis
 } wad2_miptext_t;
 
+// converted texture from miptext_t, the name will contain the pre and post
+// appended names, pre: [* -> star_], [+ -> plus_], [- -> minu_], [/ -> divd_],
+// post: _fbr appended if texture has pixel index in range [224-255]
+typedef
+struct wad2_ctexture_t {
+  char name[32];
+  int32_t width;
+  int32_t height;
+  cvector_t pixels;
+} wad2_ctexture_t;
+
 typedef
 struct loader_wad2_header_t {
   uint8_t id[4];
@@ -85,6 +96,14 @@ struct loader_wad2_data_t {
   cvector_t flats;        // wad2_flat_t
   cvector_t miptexts;     // wad2_miptext_t
 } loader_wad2_data_t;
+
+// uses default palette for this conversion
+LOADERS_API
+void
+wad2_miptext_convert_def(
+  const wad2_miptext_t *tex,
+  uint32_t mip,
+  wad2_ctexture_t *ctex);
 
 LOADERS_API
 loader_wad2_data_t *

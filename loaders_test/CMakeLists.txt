@@ -29,7 +29,12 @@ if(NOT EXISTS "${PROJECT_SOURCE_DIR}/external/library/CMakeLists.txt")
 	message(FATAL_ERROR "The library submodule was not downloaded! ${PROJECT_SOURCE_DIR}/external/library/CMakeLists.txt")
 endif()
 
+if(NOT EXISTS "${PROJECT_SOURCE_DIR}/external/texture/CMakeLists.txt")
+	message(FATAL_ERROR "The texture submodule was not downloaded! ${PROJECT_SOURCE_DIR}/external/texture/CMakeLists.txt")
+endif()
+
 add_subdirectory(external/library library)
+add_subdirectory(external/texture texture)
 add_subdirectory(../loaders loaders)
 
 # specify the cpp standard
@@ -43,6 +48,7 @@ add_executable(${PROJECT_NAME}
 
 target_link_libraries(${PROJECT_NAME}
 						PRIVATE loaders
+						PUBLIC texture
 						)
 
 target_include_directories(${PROJECT_NAME} PUBLIC
