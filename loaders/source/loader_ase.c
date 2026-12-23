@@ -578,7 +578,7 @@ load_ase(
   const allocator_t *allocator)
 {
   size_t file_size = 0;
-  const char* data = read_file_as_ascii(path, allocator, &file_size);
+  const char *data = read_file(path, &file_size);
   chunk_t chunk = { data, file_size };
 	loader_ase_data_t* scene_data = read_scene(&chunk, allocator);
   allocator->mem_free((void*)data);

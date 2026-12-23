@@ -7,15 +7,16 @@ add_subdirectory(../libpng libpng)
 
 # add the executable
 add_library(${PROJECT_NAME} SHARED
+                  ./include/loaders/internal/module.h
 			./source/loader_ase.c
 			./source/loader_csv.c
 			./source/loader_png.c
-      ./source/loader_map.c
+                  ./source/loader_map.c
+                  ./source/loader_wad2.c
 			./source/utils.c
-			./include/loaders/internal/module.h
       )
-			
-target_link_libraries(${PROJECT_NAME} 
+
+target_link_libraries(${PROJECT_NAME}
       PUBLIC library
       PRIVATE libpng)
 

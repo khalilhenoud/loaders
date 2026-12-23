@@ -22,10 +22,9 @@ extern "C" {
 typedef struct allocator_t allocator_t;
 
 LOADERS_API
-const char*
-read_file_as_ascii(
-  const char* path,
-  const allocator_t* allocator,
+const char *
+read_file(
+  const char *path,
   size_t* file_size);
 
 #ifdef __cpluscplus

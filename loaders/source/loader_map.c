@@ -21,7 +21,7 @@
 // invalid if start = NULL.
 typedef
 struct {
-  const char* start;
+  const char *start;
   size_t size;
 } chunk_t;
 
@@ -396,26 +396,24 @@ read_map(const chunk_t *content, const allocator_t* allocator)
 
 // TODO: We need a loader unit test for map.
 loader_map_data_t*
-load_map(const char* path, const allocator_t *allocator)
+load_map(const char* path)
 {
-  assert(path && allocator);
+  assert(path);
 
-  {
-    size_t file_size = 0;
-    const char* data = read_file_as_ascii(path, allocator, &file_size);
-    chunk_t content = { data, file_size };
-    loader_map_data_t* map_data = read_map(&content, allocator);
-    allocator->mem_free((void*)data);
-    return map_data;
-  }
+  size_t file_size = 0;
+  const char *data = read_file(path, &file_size);
+  chunk_t content = { data, file_size };
+  loader_map_data_t* map_data = read_map(&content, &g_default_allocator);
+  g_default_allocator.mem_free((void*)data);
+  return map_data;
 }
 
 void
-free_map(loader_map_data_t* data, const allocator_t *allocator)
+free_map(loader_map_data_t* data)
 {
-  assert(data && allocator);
+  assert(data);
 
-  free_world_data(data, allocator);
-  free_light_data(data, allocator);
-  allocator->mem_free(data);
+  free_world_data(data, &g_default_allocator);
+  free_light_data(data, &g_default_allocator);
+  g_default_allocator.mem_free(data);
 }

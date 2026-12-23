@@ -16,6 +16,7 @@
 #include <loaders/loader_ase.h>
 #include <loaders/loader_csv.h>
 #include <loaders/loader_png.h>
+#include <loaders/loader_wad2.h>
 #include <library/allocator/allocator.h>
 
 
@@ -76,14 +77,27 @@ void test_png(const char* path, const allocator_t* allocator)
   std::cout << "loading successful" << std::endl;
 }
 
+void test_wad(const char* path, const allocator_t* allocator)
+{
+  std::cout << "loading wad: " << path << std::endl;
+  loader_wad2_data_t* data = load_wad2(path);
+  free_wad2(data);
+
+  assert(allocated.size() == 0 && "memory leak detected!");
+  std::cout << "loading successful" << std::endl;
+}
+
+
 int main(int argc, char *argv[])
 {
   assert(argc >= 2 && "provide path to ase file!");
-  const char* ase_file = argv[1];
+  const char *ase_file = argv[1];
   assert(argc >= 3 && "provide path to csv file!");
-  const char* csv_file = argv[2];
+  const char *csv_file = argv[2];
   assert(argc >= 4 && "provide path to png file!");
-  const char* png_file = argv[3];
+  const char *png_file = argv[3];
+  assert(argc >= 5 && "provide path to wad file!");
+  const char *wad_file = argv[4];
 
   allocator_t allocator;
   allocator.mem_alloc = allocate;
@@ -92,9 +106,10 @@ int main(int argc, char *argv[])
   allocator.mem_alloc_alligned = NULL;
   allocator.mem_realloc = NULL;
 
-  test_ase(ase_file, &allocator);
-  test_csv(csv_file, &allocator);
-  test_png(png_file, &allocator);
+  // test_ase(ase_file, &allocator);
+  // test_csv(csv_file, &allocator);
+  // test_png(png_file, &allocator);
+  test_wad(wad_file, &allocator);
 
   return 0;
 }

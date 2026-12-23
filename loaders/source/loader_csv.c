@@ -31,7 +31,7 @@ load_csv(
     (loader_csv_font_data_t*)allocator->mem_alloc(
       sizeof(loader_csv_font_data_t));
   size_t file_size;
-  const char* data = read_file_as_ascii(path, allocator, &file_size);
+  const char *data = read_file(path, &file_size);
   mem_token_t* ptr_token =
     (mem_token_t*)allocator->mem_cont_alloc(2048, sizeof(mem_token_t));
   uint32_t used = 0;

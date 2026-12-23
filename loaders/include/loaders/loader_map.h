@@ -19,8 +19,6 @@ extern "C" {
 #include <loaders/internal/module.h>
 
 
-typedef struct allocator_t allocator_t;
-
 // The plane points must be arranged such that the cross product of the vectors
 // (p3 - p1) and (p2 - p1) is not null
 typedef
@@ -67,11 +65,11 @@ struct loader_map_data_t {
 
 LOADERS_API
 loader_map_data_t*
-load_map(const char* path, const allocator_t *allocator);
+load_map(const char* path);
 
 LOADERS_API
 void
-free_map(loader_map_data_t* data, const allocator_t *allocator);
+free_map(loader_map_data_t* data);
 
 #ifdef __cplusplus
 }

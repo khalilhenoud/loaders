@@ -14,14 +14,13 @@
 #include <library/allocator/allocator.h>
 
 
-const char*
-read_file_as_ascii(
-  const char* path,
-  const allocator_t* allocator,
-  size_t* file_size)
+const char *
+read_file(
+  const char *path,
+  size_t *file_size)
 {
-  char* data = NULL;
-  FILE* file = fopen(path, "rb");
+  char *data = NULL;
+  FILE *file = fopen(path, "rb");
   if (!file)
     return data;
 
@@ -29,7 +28,7 @@ read_file_as_ascii(
   *file_size = ftell(file);
   rewind(file);
 
-  data = (char *)allocator->mem_alloc(*file_size);
+  data = (char *)g_default_allocator.mem_alloc(*file_size);
   fread(data, *file_size, 1, file);
   fclose(file);
 
