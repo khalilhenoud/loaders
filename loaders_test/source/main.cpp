@@ -183,9 +183,9 @@ int main(int argc, char *argv[])
   allocator.mem_alloc_alligned = NULL;
   allocator.mem_realloc = NULL;
 
-  // test_ase(ase_file, &allocator);
-  // test_csv(csv_file, &allocator);
-  // test_png(png_file, &allocator);
+  test_ase(ase_file, &allocator);
+  test_csv(csv_file, &allocator);
+  test_png(png_file, &allocator);
   test_wad(wad_file, &allocator);
 
   return 0;
